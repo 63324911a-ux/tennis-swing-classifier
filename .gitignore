@@ -5,3 +5,4 @@ data/videos/
 *.avi
 results/swing_sheets/
 __pycache__/
+*.log
