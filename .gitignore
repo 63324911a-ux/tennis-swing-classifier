@@ -1,0 +1,7 @@
+# 원본/데모 영상은 레포에 올리지 않음 (과제 규정)
+data/videos/
+*.mov
+*.mp4
+*.avi
+results/swing_sheets/
+__pycache__/

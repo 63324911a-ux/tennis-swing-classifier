@@ -1,0 +1,13 @@
+file,split,player,stroke_in_video,youtube_url,channel,original_recording_name,note
+train_01_sinner_forehand,train,Jannik Sinner (+ another player in red in first 15s),forehand,https://www.youtube.com/watch?v=rDPi-5rE_XI,(fill in),화면 기록 2026-12-12 오후 8.45.50.mov,US Open practice; rear view
+train_02_swiatek_forehand,train,Iga Swiatek,forehand,https://www.youtube.com/watch?v=hmcrCasO7V4,(fill in),화면 기록 2026-12-12 오후 8.47.59.mov,AO 2022 practice; side view; slice at the end excluded
+train_03_rybakina_mixed,train,Elena Rybakina,forehand/backhand,(fill in - shorts),(fill in),화면 기록 2026-12-12 오후 8.49.27.mov,vertical short
+train_04_jovic_forehand,train,Iva Jovic,forehand,https://www.youtube.com/shorts/39b1hfsVK_A,SlowMo Tennis,화면 기록 2026-12-12 오후 8.50.04.mov,upper body only
+train_05_courtlevel_mixed,train,several (Dimitrov and others),forehand/backhand,(fill in),Court Level Tennis,화면 기록 2026-12-12 오후 8.52.12.mov,AO practice compilation; scene cuts excluded
+train_06_alcaraz_forehand,train,Carlos Alcaraz,forehand,https://www.youtube.com/watch?v=IYe2oc-870c,(fill in),화면 기록 2026-12-12 오후 8.53.27.mov,front/side view
+train_07_sinner_backhand,train,Jannik Sinner,backhand,https://www.youtube.com/watch?v=6bXvWyfhWic,(fill in),화면 기록 2026-12-12 오후 9.07.00.mov,US Open practice; rear view; same session as train_01
+train_08_zverev_backhand,train,Alexander Zverev,backhand,https://www.youtube.com/watch?v=kzrFrtDD9KM,(fill in),화면 기록 2026-12-12 오후 9.07.55.mov,US Open practice; rear view
+train_09_sinner_mixed,train,Jannik Sinner,forehand/backhand/serve,(fill in),(fill in),화면 기록 2026-12-12 오후 9.09.23.mov,front view from above
+train_10_usopen_serve,train,(fill in),serve,(fill in),(fill in),화면 기록 2026-12-12 오후 9.10.49.mov,US Open practice; rear view
+train_11_alcaraz_serve,train,Carlos Alcaraz,serve,https://www.youtube.com/watch?v=R2Ukue3bLGE,(fill in),화면 기록 2026-12-12 오후 9.12.36.mov,Indian Wells 2023
+test_01_eala_mixed_L,test,Alex Eala (left-handed),forehand/backhand/serve,https://www.youtube.com/watch?v=ia03Ok4Zl4w,(fill in),화면 기록 2026-12-12 오후 8.54.29.mov,player not in train; mirrored to right-handed

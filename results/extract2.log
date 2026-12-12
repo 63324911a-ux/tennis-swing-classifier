@@ -1,0 +1,25 @@
+skip test_01_eala_mixed_L
+skip train_01_sinner_forehand
+skip train_02_swiatek_forehand
+skip train_03_rybakina_mixed
+skip train_04_jovic_forehand
+skip train_05_courtlevel_mixed
+skip train_06_alcaraz_forehand
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1797078036.158476    4719 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797078036.191461    4719 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797078036.211501    4719 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+train_07_sinner_backhand: 1256 frames, detected 97.2%
+W0000 00:00:1797078063.745156    4790 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797078063.778807    4790 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+train_08_zverev_backhand: 2737 frames, detected 93.8%
+W0000 00:00:1797078123.489202    4794 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797078123.515516    4793 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+train_09_sinner_serve: 2025 frames, detected 99.5%
+W0000 00:00:1797078166.352008    4798 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797078166.376460    4797 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+train_10_usopen_serve: 2253 frames, detected 99.8%
+W0000 00:00:1797078219.639653    4802 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1797078219.674874    4802 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+train_11_alcaraz_serve: 905 frames, detected 99.7%

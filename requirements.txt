@@ -1,0 +1,8 @@
+mediapipe==0.10.21
+opencv-python
+numpy<2
+scipy
+pandas
+scikit-learn
+matplotlib
+torch
