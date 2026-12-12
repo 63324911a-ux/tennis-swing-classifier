@@ -12,12 +12,13 @@
     E0  베이스라인 MLP, 원본 world 좌표 (num_classes=3)
     E1  E0 + 위치/크기 정규화 (엉덩이 중심 원점, 몸통 길이로 크기 맞춤)
     E2  E1 + 방향 정규화 (카메라 각도 제거: 골반 방향을 +x 로 회전)
-    E3  E2 + 1D-CNN(시간 순서) + 상체 9개 관절만 사용
-    E4  E3 + 클래스 가중치 (serve 재현율 0 문제)
-    E5  E4 + 증강(수직축 회전 ±30°, 크기 ±10%, 시간 이동 ±3프레임)
-    E6  E4 + 속도 특징 (E5의 증강은 효과가 없어 빼고, 가장 좋은 E4에서 출발)
-    E7  E6 + 증강 (속도 특징이 있을 때는 증강이 도움이 되는지 다시 확인)
-    E8  E7 + 넓은 스윙 창 (E7 혼동 행렬에서 FH↔BH 혼동이 가장 큼. 가설: 속도 기준 창이
+    E3  E2 + 1D-CNN (시간 순서를 보는 모델)
+    E4  E3 + 상체 9개 관절만 사용 (얼굴·발 노이즈, 하체가 안 보이는 영상)
+    E5  E4 + 클래스 가중치 (serve 재현율 0 문제)
+    E6  E5 + 증강(수직축 회전 ±30°, 크기 ±10%, 시간 이동 ±3프레임)
+    E7  E5 + 속도 특징 (E6의 증강은 효과가 없어 빼고 E5에서 출발)
+    E8  E7 + 증강 (속도 특징이 있을 때는 증강이 도움이 되는지 다시 확인) → 최종 모델
+    E9  E8 + 넓은 스윙 창 (E8 혼동 행렬에서 FH↔BH 혼동이 가장 큼. 가설: 속도 기준 창이
         백스윙 시작을 잘라 '라켓이 어느 쪽에서 출발하는지' 단서가 빠짐 → 피크 앞 구간을 2배로)
 모든 실험은 시드 3개(0,1,2)로 반복해서 평균±표준편차를 보고 (데이터가 작아 시드 영향이 큼)
 """
@@ -128,12 +129,13 @@ EXPERIMENTS = {
     "E0": dict(BASE),
     "E1": dict(BASE, norm=True),
     "E2": dict(BASE, norm=True, rotate=True),
-    "E3": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper"),
-    "E4": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True),
-    "E5": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, aug=True),
-    "E6": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True),
-    "E7": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True),
-    "E8": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True, window="wide"),
+    "E3": dict(BASE, norm=True, rotate=True, model="cnn"),
+    "E4": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper"),
+    "E5": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True),
+    "E6": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, aug=True),
+    "E7": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True),
+    "E8": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True),
+    "E9": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True, window="wide"),
 }
 SEEDS = [0, 1, 2]
 HP = dict(epochs=150, lr=1e-3, weight_decay=1e-4, batch=32)
@@ -203,7 +205,7 @@ def save_cm(y, yp, path, title):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default=None)
-    ap.add_argument("--final", default="E7", help="test 평가와 데모에 쓸 실험")
+    ap.add_argument("--final", default="E8", help="test 평가와 데모에 쓸 실험")
     a = ap.parse_args()
     os.makedirs("results", exist_ok=True)
     os.makedirs("models", exist_ok=True)
