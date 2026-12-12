@@ -7,7 +7,9 @@ train_05_courtlevel_forehand,train,several ATP players (Dimitrov and others),for
 train_06_alcaraz_forehand,train,Carlos Alcaraz,forehand,https://www.youtube.com/watch?v=IYe2oc-870c,(확인 필요),화면 기록 2026-12-12 오후 8.53.27.mov,front/side view
 train_07_sinner_backhand,train,Jannik Sinner,backhand,https://www.youtube.com/watch?v=6bXvWyfhWic,(확인 필요),화면 기록 2026-12-12 오후 9.07.00.mov,US Open practice; rear view
 train_08_zverev_backhand,train,Alexander Zverev,backhand,https://youtu.be/kzrFrtDD9KM,(확인 필요),화면 기록 2026-12-12 오후 9.07.55.mov,US Open practice; rear view
-train_09_sinner_serve,train,Jannik Sinner,serve,https://youtu.be/QmrSeIRDspU,(확인 필요),화면 기록 2026-12-12 오후 9.09.23.mov,front view from above; pre-serve motions skipped
-train_10_usopen_serve,train,(확인 필요),serve,(확인 필요),(확인 필요),화면 기록 2026-12-12 오후 9.10.49.mov,US Open practice; rear view
+train_09_shapovalov_backhand_L,train,Denis Shapovalov (left-handed),backhand,https://youtu.be/39r2oFJzZTk,(확인 필요),화면 기록 2026-12-12 오후 9.09.23.mov,front view from above; one-handed backhand; mirrored to right-handed; prep-only and finish-only segments skipped
+train_10_usopen_serve,train,Jannik Sinner (영상 제목 기준),serve,https://youtu.be/QmrSeIRDspU,(확인 필요),화면 기록 2026-12-12 오후 9.10.49.mov,US Open practice; rear view; Sinner serve slow motion video
 train_11_alcaraz_serve,train,Carlos Alcaraz,serve,https://www.youtube.com/watch?v=R2Ukue3bLGE,MORE SLOMO (watermark),화면 기록 2026-12-12 오후 9.12.36.mov,Indian Wells 2023
+train_12_giorgi_serve,train,Camila Giorgi,serve,https://www.youtube.com/watch?v=AMigAlOUR2U,MORE SLOMO (watermark),서브1.mov,Indian Wells 2024; front view across the net
+train_13_cova_serve,train,(확인 필요),serve,(확인 필요),CoVA Tennis (watermark),서브2.mov,"side/rear view; handedness not confirmed, not mirrored"
 test_01_eala_mixed_L,test,Alex Eala (left-handed),forehand/backhand/serve,https://www.youtube.com/watch?v=ia03Ok4Zl4w,MORE SLOMO (watermark),화면 기록 2026-12-12 오후 8.54.29.mov,player not in train; mirrored to right-handed

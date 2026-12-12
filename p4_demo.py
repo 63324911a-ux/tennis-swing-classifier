@@ -113,7 +113,7 @@ def render(name, vid_path, d, swings, writer, intro=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="models/E5.pt")
+    ap.add_argument("--model", default="models/E3.pt")
     ap.add_argument("--out", default="results/demo.mp4")
     ap.add_argument("--max_seconds", type=float, default=170)
     a = ap.parse_args()
