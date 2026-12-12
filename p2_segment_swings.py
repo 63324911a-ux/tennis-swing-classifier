@@ -159,19 +159,25 @@ def cmd_detect():
 def cmd_build():
     lab = pd.read_csv("data/labels.csv")
     lab = lab[lab.label.isin(CLASSES)].reset_index(drop=True)
-    X, y, vids, tp = [], [], [], []
+    X, Xw, y, vids, tp = [], [], [], [], []
     for name, g in lab.groupby("video"):
         d, w = load(name)
         for _, r in g.iterrows():
             X.append(resample(w[int(r.start):int(r.end) + 1]))
+            # 실험 E8용 '넓은 창': 피크 앞부분을 두 배로 늘려 백스윙 시작까지 포함
+            lo = max(0, int(r.peak) - 2 * (int(r.peak) - int(r.start)))
+            Xw.append(resample(w[lo:int(r.end) + 1]))
             y.append(CLASSES.index(r.label))
             vids.append(name)
             tp.append(r.t_peak)
     X = np.asarray(X, np.float32)
-    np.savez_compressed("data/dataset.npz", X=X, y=np.array(y), video=np.array(vids),
+    np.savez_compressed("data/dataset.npz", X=X, X_wide=np.asarray(Xw, np.float32), y=np.array(y), video=np.array(vids),
                         t_peak=np.array(tp), classes=np.array(CLASSES))
     print("dataset", X.shape)
-    print(pd.crosstab(pd.Series(vids, name="video"), pd.Series([CLASSES[i] for i in y], name="label")))
+    try:
+        print(pd.crosstab(pd.Series(vids, name="video"), pd.Series([CLASSES[i] for i in y], name="label")))
+    except BrokenPipeError:
+        pass
 
 
 if __name__ == "__main__":

@@ -17,6 +17,8 @@
     E5  E4 + 증강(수직축 회전 ±30°, 크기 ±10%, 시간 이동 ±3프레임)
     E6  E4 + 속도 특징 (E5의 증강은 효과가 없어 빼고, 가장 좋은 E4에서 출발)
     E7  E6 + 증강 (속도 특징이 있을 때는 증강이 도움이 되는지 다시 확인)
+    E8  E7 + 넓은 스윙 창 (E7 혼동 행렬에서 FH↔BH 혼동이 가장 큼. 가설: 속도 기준 창이
+        백스윙 시작을 잘라 '라켓이 어느 쪽에서 출발하는지' 단서가 빠짐 → 피크 앞 구간을 2배로)
 모든 실험은 시드 3개(0,1,2)로 반복해서 평균±표준편차를 보고 (데이터가 작아 시드 영향이 큼)
 """
 import argparse
@@ -121,7 +123,7 @@ class CNN1D(nn.Module):
         return self.head(self.conv(x).mean(-1))
 
 
-BASE = dict(model="mlp", norm=False, rotate=False, joints="all", vel=False, weight=False, aug=False)
+BASE = dict(model="mlp", norm=False, rotate=False, joints="all", vel=False, weight=False, aug=False, window="speed")
 EXPERIMENTS = {
     "E0": dict(BASE),
     "E1": dict(BASE, norm=True),
@@ -131,6 +133,7 @@ EXPERIMENTS = {
     "E5": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, aug=True),
     "E6": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True),
     "E7": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True),
+    "E8": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True, window="wide"),
 }
 SEEDS = [0, 1, 2]
 HP = dict(epochs=150, lr=1e-3, weight_decay=1e-4, batch=32)
@@ -207,9 +210,9 @@ def main():
 
     d = np.load("data/dataset.npz", allow_pickle=True)
     X_all, y_all, vid = d["X"], d["y"], d["video"]
+    X_wide = d["X_wide"]
     is_test = np.array([v.startswith("test_") for v in vid])
-    Xtr_raw, ytr, gtr = X_all[~is_test], y_all[~is_test], vid[~is_test]
-    Xte_raw, yte = X_all[is_test], y_all[is_test]
+    ytr, gtr, yte = y_all[~is_test], vid[~is_test], y_all[is_test]
     print("train swings", len(ytr), np.bincount(ytr, minlength=3), "videos", len(set(gtr)))
     print("test swings", len(yte), np.bincount(yte, minlength=3))
 
@@ -219,8 +222,9 @@ def main():
     exps = [a.only] if a.only else list(EXPERIMENTS)
     for name in exps:
         cfg = EXPERIMENTS[name]
-        Xtr = prepare(Xtr_raw, cfg)
-        Xte = prepare(Xte_raw, cfg)
+        Xsrc = X_wide if cfg.get("window") == "wide" else X_all
+        Xtr = prepare(Xsrc[~is_test], cfg)
+        Xte = prepare(Xsrc[is_test], cfg)
         res = {k: [] for k in ["val_acc", "val_macro_f1", "test_acc", "test_macro_f1"]}
         for seed in SEEDS:
             # 1) 영상 단위 교차검증

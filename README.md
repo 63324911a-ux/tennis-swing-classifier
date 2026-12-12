@@ -29,7 +29,7 @@ pip install -r requirements.txt
 ### 학습 명령
 
 ```bash
-python p3_train.py               # E0~E7 전체 (시드 3개씩, CPU 약 10분)
+python p3_train.py               # E0~E8 전체 (시드 3개씩, CPU 약 10분)
 python p3_train.py --only E7     # 최종 모델만
 ```
 
@@ -59,7 +59,7 @@ python p3_train.py --only E7     # 최종 모델만
 ## 4. 결과 요약
 
 검증은 **영상 단위 GroupKFold(5-fold)**, 시드 3개 평균 ± 표준편차입니다. 테스트는 14개 스윙뿐이라 참고용입니다.
-**최종 모델은 검증 macro F1이 가장 높고 시드 간 편차가 가장 작은 E7로 골랐습니다** (테스트 점수는 모델 선택에 쓰지 않음).
+**최종 모델은 E7입니다.** E8(넓은 창)은 FH↔BH 혼동을 줄였지만 serve가 나빠졌고 macro F1 차이(0.457 vs 0.460)가 시드 편차보다 작아 채택하지 않았습니다. 테스트 점수는 모델 선택에 쓰지 않았습니다.
 
 | 실험 | 바꾼 것 | val acc | val macro F1 | test acc | test macro F1 |
 |---|---|---|---|---|---|
@@ -71,8 +71,9 @@ python p3_train.py --only E7     # 최종 모델만
 | E5 | + 증강 (하락 → E4로 복귀) | 0.419 | 0.329 ± 0.056 | 0.738 | 0.678 ± 0.026 |
 | E6 | E4 + 속도 특징 | 0.480 | 0.433 ± 0.090 | 0.476 | 0.468 ± 0.072 |
 | **E7** | E6 + 증강 | 0.459 | **0.457 ± 0.037** | 0.500 | 0.504 ± 0.029 |
+| E8 | E7 + 넓은 스윙 창 (FH↔BH 겨냥, 채택 안 함) | 0.504 | 0.460 ± 0.038 | 0.500 | 0.463 ± 0.066 |
 
-- 그래프: `results/experiments_f1.png`, 혼동 행렬: `results/cm_val_E*.png`, `results/cm_test_E*.png`
+- 그래프: `results/experiments_f1.png`, E7 vs E8 혼동 행렬 비교: `results/cm_val_E7_vs_E8.png`, 혼동 행렬: `results/cm_val_E*.png`, `results/cm_test_E*.png`
 - 데모 예측 목록: `results/demo_predictions.csv`
 
 ### 알려진 한계
