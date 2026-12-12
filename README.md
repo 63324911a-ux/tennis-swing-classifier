@@ -6,6 +6,8 @@ MediaPipe 3D 키포인트로 테니스 스윙 한 번을 **forehand / backhand /
 ## 1. 환경과 설치
 
 - **Python 3.11** (mediapipe 0.10.21이 Python 3.12까지만 지원하므로 3.11 권장)
+  - Mac: `brew install python@3.11` 또는 python.org에서 3.11 설치
+- 코드의 경로는 모두 레포 기준 상대 경로(`data/...`, `models/...`)이므로 **레포 폴더 안에서 실행**합니다.
 
 ```bash
 python3.11 -m venv .venv
@@ -29,7 +31,7 @@ pip install -r requirements.txt
 ### 학습 명령
 
 ```bash
-python p3_train.py               # E0~E8 전체 (시드 3개씩, CPU 약 10분)
+python p3_train.py               # E0~E8 전체 (시드 3개씩, CPU 약 4분)
 python p3_train.py --only E7     # 최종 모델만
 ```
 
@@ -40,6 +42,10 @@ python p3_train.py --only E7     # 최종 모델만
 3. `python p4_demo.py --model models/E7.pt --out results/demo.mp4`
 
 화면에는 스켈레톤, 예측 라벨, 클래스별 확신도 막대가 보이고, 정답과 다르면 빨간 테두리와 `WRONG (true: ...)`가 표시됩니다.
+
+### 재현 확인
+GitHub에서 새로 받은 폴더에 Python 3.11 가상환경을 만들고 `pip install -r requirements.txt` → `python p2_segment_swings.py build` → `python p3_train.py`를 실행해,
+`results/experiments.csv`의 E0~E8 수치가 이 README의 표와 소수점까지 같게 나오는 것을 확인했습니다 (CPU 약 4분).
 
 ## 3. 데이터
 
