@@ -14,12 +14,13 @@
     E2  E1 + 방향 정규화 (카메라 각도 제거: 골반 방향을 +x 로 회전)
     E3  E2 + 1D-CNN (시간 순서를 보는 모델)
     E4  E3 + 상체 9개 관절만 사용 (얼굴·발 노이즈, 하체가 안 보이는 영상)
-    E5  E4 + 클래스 가중치 (serve 재현율 0 문제)
-    E6  E5 + 증강(수직축 회전 ±30°, 크기 ±10%, 시간 이동 ±3프레임)
-    E7  E5 + 속도 특징 (E6의 증강은 효과가 없어 빼고 E5에서 출발)
-    E8  E7 + 증강 (속도 특징이 있을 때는 증강이 도움이 되는지 다시 확인) → 최종 모델
-    E9  E8 + 넓은 스윙 창 (E8 혼동 행렬에서 FH↔BH 혼동이 가장 큼. 가설: 속도 기준 창이
+    E5  E4 + 클래스 가중치 (backhand·serve가 forehand보다 적음) → 최종 모델
+    E6  E5 + 증강(수직축 회전 ±30°, 크기 ±10%, 시간 이동 ±3프레임) → 효과 없음, E5로 복귀
+    E7  E5 + 속도 특징 → 하락, E5로 복귀
+    E8  E5 + 넓은 스윙 창 (E5 혼동 행렬에서 FH↔BH 혼동이 가장 큼. 가설: 속도 기준 창이
         백스윙 시작을 잘라 '라켓이 어느 쪽에서 출발하는지' 단서가 빠짐 → 피크 앞 구간을 2배로)
+        → FH↔BH 혼동이 줄지 않아 채택하지 않음
+변경을 채택하는 기준: 목표로 한 문제(해당 클래스 재현율, 혼동 쌍)가 실제로 줄었을 때. 점수 차이가 시드 편차 안이면 더 단순한 쪽
 모든 실험은 시드 3개(0,1,2)로 반복해서 평균±표준편차를 보고 (데이터가 작아 시드 영향이 큼)
 """
 import argparse
@@ -134,8 +135,7 @@ EXPERIMENTS = {
     "E5": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True),
     "E6": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, aug=True),
     "E7": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True),
-    "E8": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True),
-    "E9": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, vel=True, aug=True, window="wide"),
+    "E8": dict(BASE, norm=True, rotate=True, model="cnn", joints="upper", weight=True, window="wide"),
 }
 SEEDS = [0, 1, 2]
 HP = dict(epochs=150, lr=1e-3, weight_decay=1e-4, batch=32)
@@ -205,7 +205,7 @@ def save_cm(y, yp, path, title):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default=None)
-    ap.add_argument("--final", default="E8", help="test 평가와 데모에 쓸 실험")
+    ap.add_argument("--final", default="E5", help="test 평가와 데모에 쓸 실험")
     a = ap.parse_args()
     os.makedirs("results", exist_ok=True)
     os.makedirs("models", exist_ok=True)
